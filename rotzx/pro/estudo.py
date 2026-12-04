@@ -60,7 +60,6 @@ class Recorte:
     chaves: Tuple[str, str, str] = ("pais_ncm", "urf_via", "uf")
     miniaturas: Tuple[int, ...] = (1, 3)
     titulo_doc: str = ""
-    licencas_extra: str = ""
     ancora: str = ""
     # D81: ganchos para estudos com perguntas próprias (ex.: café, "quem paga mais")
     secoes: Optional[Callable] = None           # secoes(cfg, d) → [HTML de cada seção]; substitui as seções 1 a 6 padrão

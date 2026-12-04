@@ -16,7 +16,6 @@ from typing import Dict, List, Optional
 from .. import config
 
 URL_CASOS = "https://www.wto.org/library/disputes/dispute_case_arrays_e.js"
-URL_TABELAS = "https://www.wto.org/library/disputes/dispute_arrays_e.js"
 LINK = "https://www.wto.org/english/tratop_e/dispu_e/cases_e/{ds}_e.htm"
 UE = {"AUT", "BEL", "BGR", "CYP", "CZE", "DEU", "DNK", "ESP", "EST", "FIN", "FRA", "GRC", "HRV", "HUN", "IRL", "ITA", "LTU",
       "LUX", "LVA", "MLT", "NLD", "POL", "PRT", "ROU", "SVK", "SVN", "SWE"}  # membros da UE (27, desde 2020)
