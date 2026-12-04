@@ -1293,7 +1293,7 @@ O site não muda com esta decisão; é só registro.
 - `rotzx/mundo/onu.py`: a função `alinhamento()` e o `Optional` do import de `typing`.
 - `rotzx/mundo/omc.py`: a constante `URL_TABELAS`.
 - `rotzx/pro/relatorio.py`: a função `nome_urf()`, o `import re` (que ficou sem uso) e o parâmetro `titulo_eixo` de `linhas_ano()`.
-- `rotzx/pro/estudo.py`: o campo `licencas_extra` de `Recorte`.
+- `rotzx/pro/estudo.py`: o campo `licencas_extra` de `Recorte`, o import `date` e a variável `padrao`.
 - `prototipos/globo/index.html`: a regra CSS `.titulo-sec`.
 
 **Branches remotas:** `atlas-fluxo-dinamico`, `claude/magical-knuth-rfhjxu` e `claude/rotzon-newsletter-launch-ibimcq` são apagadas se não tiverem nada fora da `main`.
