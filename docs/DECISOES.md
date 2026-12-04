@@ -1285,3 +1285,17 @@ O site não muda com esta decisão; é só registro.
 - Essuatíni com falha simulada no CDN.
 
 **Pendente, de fora:** 6 testes do Pro dependem da lista de países consultada ao vivo na API do Comex Stat, que em 26 e 27/11/2026 respondeu 503 e depois certificado autoassinado. Os outros 52 passam.
+
+### D85 · 04/12/2026 · Limpeza de código sem uso
+**Pedido do dono:** tirar do rotzx o que não é útil. Nada do que saiu era chamado (conferido com grep e pyflakes).
+
+**O que saiu:**
+- `rotzx/mundo/onu.py`: a função `alinhamento()` e o `Optional` do import de `typing`.
+- `rotzx/mundo/omc.py`: a constante `URL_TABELAS`.
+- `rotzx/pro/relatorio.py`: a função `nome_urf()`, o `import re` (que ficou sem uso) e o parâmetro `titulo_eixo` de `linhas_ano()`.
+- `rotzx/pro/estudo.py`: o campo `licencas_extra` de `Recorte`.
+- `prototipos/globo/index.html`: a regra CSS `.titulo-sec`.
+
+**Branches remotas:** `atlas-fluxo-dinamico`, `claude/magical-knuth-rfhjxu` e `claude/rotzon-newsletter-launch-ibimcq` são apagadas se não tiverem nada fora da `main`.
+
+**Conferência:** 52 testes passam (6 do Pro seguem pulados, como em D84).

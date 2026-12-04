@@ -5,7 +5,6 @@ aqui, sem biblioteca. O PDF sai do Chromium sem tela (--print-to-pdf). Só forma
 """
 import html
 import os
-import re
 import shutil
 import subprocess
 import tempfile
@@ -60,14 +59,6 @@ def teto(v: float) -> float:
         return 1
     k = 10 ** math.floor(math.log10(v))
     return next(m * k for m in (1, 2, 2.5, 4, 5, 8, 10) if m * k >= v)
-
-
-def nome_urf(txt: str) -> str:
-    """'0817800 - PORTO DE SANTOS' → 'Porto de Santos' (o código da Receita sai; acentos como na fonte)."""
-    n = re.sub(r"^\d+\s*-\s*", "", txt).strip()
-    n = re.sub(r"^ALF\s*-\s*", "Alfândega de ", n)
-    palavras = [w if w in ("IRF", "ALF") or w.startswith("Alfândega") else w.capitalize() for w in n.split()]
-    return " ".join(w.lower() if w.lower() in ("de", "do", "da", "dos", "das", "e") and i else w for i, w in enumerate(palavras))
 
 
 # ---------- gráficos (SVG) ----------
@@ -135,7 +126,7 @@ def linhas_mensais(series: List[Tuple[str, List[Optional[float]], str]], rotulos
 CORES_ANO = {2024: "#B9B3A3", 2025: OCRE, 2026: VERDE}
 
 
-def linhas_ano(por_ano, fmt, largura: int = 640, altura: int = 190, titulo_eixo: str = "") -> str:
+def linhas_ano(por_ano, fmt, largura: int = 640, altura: int = 190) -> str:
     """Uma linha por ano, de jan a dez ({ano: {mês: valor}}); mês sem registro = lacuna (nunca zero)."""
     rot = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
     series = [(str(a), [m.get(i) for i in range(1, 13)], CORES_ANO.get(a, TINTA2)) for a, m in sorted(por_ano.items())]
