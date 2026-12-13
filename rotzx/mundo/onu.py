@@ -12,7 +12,7 @@ import json
 import re
 import urllib.request
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, List
 
 from .. import config
 
@@ -84,15 +84,6 @@ def resumir(conc: Dict[str, Dict[int, float]], iso3: List[str], anos_media: int 
         paises[k] = {"concordancia": round(v[ano], 4), "media": round(sum(janela) / len(janela), 4),
                      "anos_media": f"{ano - anos_media + 1}–{ano}", "posicao": posicao[k], "de": len(no_ano)}
     return {"ano": ano, "paises": paises, "mediana": round(no_ano[len(no_ano) // 2][0], 4)}
-
-
-def alinhamento(iso3: List[str], pasta: Path, meta: Optional[dict] = None) -> dict:
-    if meta is None:
-        with _abrir(API, 60) as r:
-            meta = json.load(r)
-    a = arquivos(meta)
-    conc = concordancias(_baixar(a["concordancia"], pasta), cow_para_iso3(_baixar(a["ideal"], pasta)))
-    return {**resumir(conc, iso3), "versao_dados": a["versao"], "publicado": a["publicado"]}
 
 
 def baixar(pasta: Path) -> Dict[str, Path]:

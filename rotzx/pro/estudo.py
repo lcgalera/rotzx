@@ -8,7 +8,6 @@ importação (a API do Comex Stat só os informa nela), então as partes de fret
 import json
 from collections import defaultdict
 from dataclasses import dataclass, field
-from datetime import date
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
 
@@ -60,7 +59,6 @@ class Recorte:
     chaves: Tuple[str, str, str] = ("pais_ncm", "urf_via", "uf")
     miniaturas: Tuple[int, ...] = (1, 3)
     titulo_doc: str = ""
-    licencas_extra: str = ""
     ancora: str = ""
     # D81: ganchos para estudos com perguntas próprias (ex.: café, "quem paga mais")
     secoes: Optional[Callable] = None           # secoes(cfg, d) → [HTML de cada seção]; substitui as seções 1 a 6 padrão
@@ -333,7 +331,6 @@ def html(cfg: Recorte, d: dict) -> str:
 <h3>3 sinais para acompanhar no próximo mês</h3>{cfg.sinais(d)}
 <p class="fonte">{fonte} Participações sobre o total {L['adj']} do grupo no período. Pink Sheet: World Bank Commodity Price Data, CC BY 4.0. Os limiares dos sinais são critérios de leitura deste estudo, não previsões.</p></section>""")
 
-    padrao = []
     corpo_ini = len(corpo)
     # 1. volume × preço × mix
     fmt_c = lambda v, t: R.usd(v) if t == "total" else R.sinal_usd(v)
