@@ -1,7 +1,7 @@
 # rotzx — visão do projeto
 
-Estado em 16/11/2026 (v1.0.0; decisões até D85). Este documento descreve o projeto inteiro: o que ele faz, de onde vêm os dados, como o
-código está organizado, como publicar e o que ainda não faz. O histórico de cada escolha está em [`DECISOES.md`](DECISOES.md) (D1–D85).
+Estado em 16/11/2026 (v1.0.0; decisões até D86). Este documento descreve o projeto inteiro: o que ele faz, de onde vêm os dados, como o
+código está organizado, como publicar e o que ainda não faz. O histórico de cada escolha está em [`DECISOES.md`](DECISOES.md) (D1–D86).
 Para continuar o projeto com um assistente de IA, use [`PROMPT.md`](PROMPT.md).
 
 ## 1. O que é
@@ -32,14 +32,14 @@ prototipos/globo/          o site: index.html (a página inteira), medicao.js, o
   dados/historia.js|json   retrato por país (comércio, ONU, conflitos, OMC, economia)
   dados/produtos.js|json   explorador por produto (séries e maiores parceiros)
   dados/detalhe/           detalhamento ano a ano, buscado sob demanda (formato em docs/SCHEMA.md)
-  pro/                     estudo-amostra do rotzx Pro em PDF e miniaturas (a página /pro/ e o logo.svg são gerados no build)
+  pro/                     estudos-amostra do antigo rotzx Pro em PDF, planilha e miniaturas; não vão para o site (D86)
 rotzx/                     código Python: coleta, retrato, detalhamento, páginas estáticas e build
   mundo/                   fontes (comex, onu, omc, conflitos, bancomundial), tabela de países, retrato,
                            detalhamento, páginas estáticas e cartões (com as fontes tipográficas em mundo/fontes/)
   pro/                     rotzx Pro: coleta mensal e cruzada (cache em data/fontes/pro/), indicadores (volume × preço × mix, HHI),
                            Pink Sheet (referencia.py), nomes legíveis (nomes.py), planilha (planilha.py), relatório em PDF,
                            motor dos estudos (estudo.py) e um recorte por estudo em amostras/ (fertilizantes, café),
-                           estudo-amostra e página /pro/ (plano em docs/PRO.md)
+                           estudos-amostra (plano em docs/PRO.md; a página /pro/ saiu do site em D86)
   public_build.py          gera site/ para o GitHub Pages
   cli.py                   python -m rotzx <comando>
 catalog/paises_mundo.csv   tabela de países e territórios (ISO 3166 × Comex Stat × ONU × UCDP)
@@ -48,7 +48,7 @@ docs/                      PROJETO, DECISOES, SCHEMA, PROMPT, PRO
 .github/workflows/         publicar.yml (site) e dados.yml (atualização dos dados)
 ```
 
-O build copia `prototipos/globo/` para a raiz do site, menos o `LEIAME.md`. `/globo/` redireciona para a raiz levando o que vem depois do
+O build copia `prototipos/globo/` para a raiz do site, menos o `LEIAME.md` e a pasta `pro/` (D86); `/pro/` redireciona para o portfólio do autor. `/globo/` redireciona para a raiz levando o que vem depois do
 `#`, então links antigos continuam valendo. O build também gera uma página por país e por produto, com o cartão de compartilhamento de cada
 uma.
 
@@ -76,7 +76,8 @@ API da UCDP (pede chave; o download não pede, D43).
 
 ## 5. O que a pessoa vê
 
-Cabeçalho: logo, navegação (Início · Parceiros · Produtos · Comparar), busca de país, Fontes e método, guia (?) e tema claro/escuro.
+Cabeçalho: logo, navegação (Início · Parceiros · Produtos · Comparar), busca de país, botão Portfólio (portfólio do autor, D86), Fontes e método,
+guia (?) e tema claro/escuro.
 
 - **Início:** uma manchete com o dado do último ano e uma história em passos (China desde 2000, China × EUA, soja, fertilizantes).
   - Cada passo pinta o globo.

@@ -64,71 +64,14 @@ def test_ancora_12_meses_igual_ao_anual_do_atlas():
         assert round(por_iso[iso]) == v, iso
 
 
-def test_pagina_pro_gerada(tmp_path):
-    """A página /pro/ e a de privacidade saem do gerador com o botão de contato, o PDF e o aviso de não recomendação."""
-    from rotzx.mundo import paginas
-    from rotzx.pro import pagina
-    urls = pagina.gerar(tmp_path, paginas._pagina, "24/11/2026")
-    assert urls == ["pro/", "pro/privacidade/"]
-    pro = (tmp_path / "pro" / "index.html").read_text(encoding="utf-8")
-    priv = (tmp_path / "pro" / "privacidade" / "index.html").read_text(encoding="utf-8")
-    assert (pagina.FORMULARIO or pagina.LINKEDIN) in pro
-    assert "estudo-fertilizantes.pdf" in pro and "não é recomendação" in pro
-    assert "privacidade/" in pro and "LGPD" in priv
-
-
-def test_pagina_pro_tema_planos_e_rodape(tmp_path):
-    """D78: mesmo tema do atlas (sem flash, com botão), 3 planos, card do PDF em nova aba, público amplo e rodapé próprio."""
-    from rotzx.mundo import paginas
-    from rotzx.pro import pagina
-    pagina.gerar(tmp_path, paginas._pagina, "24/11/2026")
-    pro = (tmp_path / "pro" / "index.html").read_text(encoding="utf-8")
-    priv = (tmp_path / "pro" / "privacidade" / "index.html").read_text(encoding="utf-8")
-    for h in (pro, priv):
-        assert h.index('localStorage.getItem("rotzx-tema")') < h.index("<style>")   # tema antes do CSS: sem flash
-        assert 'id="tema"' in h and ':root[data-theme="dark"]' in h
-        assert "retrato público do atlas gratuito" in h and "sem atualização em tempo real" not in h
-    for nome in ("Diagnóstico", "Acompanhamento", "Sob medida", "Ponto de partida", "Incorporar"):
-        assert nome in pro
-    assert 'href="estudo-fertilizantes.pdf" target="_blank"' in pro
-    assert "pessoa física" in pro and "MEIs" in pro and "opcionais" in pro
-    assert "opcionais" in priv and 'href="../"' in priv
-
-
-def test_pagina_pro_acabamento_d79(tmp_path):
-    """D79: copy mantida, Pro ativo no cabeçalho, prévia real do PDF sem CLS, movimento com respeito a prefers-reduced-motion."""
-    from rotzx.mundo import paginas
-    from rotzx.pro import amostra, pagina
-    pagina.gerar(tmp_path, paginas._pagina, "24/11/2026")
-    pro = (tmp_path / "pro" / "index.html").read_text(encoding="utf-8")
-    priv = (tmp_path / "pro" / "privacidade" / "index.html").read_text(encoding="utf-8")
-    for frase in ("Análise sob demanda do comércio exterior", "Pedido individual? Empresa e cargo são opcionais", "Ponto de partida",
-                  "Diferente do <b>Incorporar</b>", "Perguntas pontuais cabem em escopos enxutos", "Tem uma pergunta sobre comércio exterior?"):
-        assert frase in pro, frase
-    # D81: o Pro na navegação é o selo com o logo e a etiqueta PRO, ativo nas páginas do Pro
-    assert '<a class="selo-pro" href="../pro/" aria-label="rotzx Pro" aria-current="page">' in pro and 'aria-label="rotzx Pro" aria-current="page"' in priv
-    assert "IntersectionObserver" in pro and "prefers-reduced-motion:reduce" in pro and "prefers-reduced-motion: reduce" in pro
-
-
-def test_pagina_pro_amostras_e_quem_faz(tmp_path):
-    """D81: dois estudos-amostra, cada um com miniaturas, PDF, planilha e o número real de páginas; "Quem faz" só sem lacunas."""
-    import re
-    from rotzx.mundo import paginas
-    from rotzx.pro import estudo, pagina
+def test_estudos_amostra_continuam_no_repositorio():
+    """D86: a página /pro/ saiu do site, mas os estudos-amostra seguem no repositório (PDF, planilha e miniaturas)."""
+    from rotzx.pro import estudo
     from rotzx.pro.amostras import ESTUDOS
-    pagina.gerar(tmp_path, paginas._pagina, "24/11/2026")
-    pro = (tmp_path / "pro" / "index.html").read_text(encoding="utf-8")
-    for a in pagina.AMOSTRAS:
-        cfg = ESTUDOS[a["slug"]]
+    for slug, cfg in ESTUDOS.items():
+        assert cfg.destino.exists() and cfg.planilha.exists(), slug
         for n in cfg.miniaturas:
-            assert (estudo.PASTA / f"estudo-{a['slug']}-p{n}.webp").exists()
-            assert f'src="estudo-{a["slug"]}-p{n}.webp" width="480" height="680"' in pro
-        assert f'href="estudo-{a["slug"]}.pdf" target="_blank"' in pro and f'href="estudo-{a["slug"]}.xlsx"' in pro
-        assert pagina.PAGINAS_AMOSTRA[a["slug"]] == len(re.findall(rb"/Type\s*/Page[^s]", cfg.destino.read_bytes()))
-    assert ("quem-faz" in pro) == pagina.quem_faz_pronto()
-    for v in [pagina.QUEM_FAZ["nome"], pagina.QUEM_FAZ["linha"], *pagina.QUEM_FAZ["bio"]]:
-        if "[" in v:
-            assert v not in pro                                      # lacuna nunca chega à página
+            assert (estudo.PASTA / f"estudo-{slug}-p{n}.webp").exists()
 
 
 # ---------- D80: estudo-amostra v2 ----------

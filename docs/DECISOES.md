@@ -1299,3 +1299,17 @@ O site não muda com esta decisão; é só registro.
 **Branches remotas:** `atlas-fluxo-dinamico`, `claude/magical-knuth-rfhjxu` e `claude/rotzon-newsletter-launch-ibimcq` são apagadas se não tiverem nada fora da `main`.
 
 **Conferência:** 52 testes passam (6 do Pro seguem pulados, como em D84).
+
+### D86 · 13/12/2026 · O Pro sai do site; no lugar, um botão para o portfólio
+**Pedido do dono:** tirar o rotzx Pro do site, porque ficava sem nexo no atlas, e pôr no lugar um botão para o portfólio dele (https://lcgalera.github.io/). Os estudos de caso (café e fertilizantes) continuam, mas vão para o portfólio.
+
+**O que mudou:**
+- **Atlas (`prototipos/globo/index.html`):** o selo "rotzx PRO" do cabeçalho virou o botão "Portfólio ↗", com as cores do antigo selo e sem animação (some no modo incorporado, como o selo). No rodapé da história, "rotzx Pro: análise sob demanda" virou "Portfólio", ao lado de LinkedIn e GitHub. Saiu a classe `anima-pro`.
+- **Páginas estáticas (`rotzx/mundo/paginas.py`):** o item "rotzx Pro" da navegação virou o mesmo botão para o portfólio, e o rodapé ganhou o link "Portfólio". Saiu a chamada que gerava as páginas do Pro.
+- **Build (`rotzx/public_build.py`):** a pasta `prototipos/globo/pro/` não vai mais para o site, e `/pro/` e `/pro/privacidade/` viram redirecionamentos para o portfólio, para links antigos não quebrarem. O sitemap não lista mais o Pro.
+- **Saiu `rotzx/pro/pagina.py`** (gerador da página `/pro/` e da privacidade) com os quatro testes dela. O motor dos estudos (`rotzx/pro/`), o comando `pro-amostra` e os arquivos dos estudos em `prototipos/globo/pro/` ficam no repositório; um teste novo confere que os PDFs, as planilhas e as miniaturas continuam lá.
+- **Documentação:** `docs/PRO.md` ganha um aviso no topo; `docs/PROJETO.md`, `README.md` e `CLAUDE.md` acompanham.
+
+**Atenção:** os PDFs dos estudos ainda trazem "lcgalera.github.io/rotzx/pro" no texto; esse endereço agora leva ao portfólio.
+
+**Conferência:** 50 testes passam (6 do Pro seguem pulados, como em D84 e D85), entre eles um novo de build: sem selo PRO e sem estudos no site, `/pro/` redirecionando, botão no atlas e nas páginas de país. Sem Chromium no ambiente desta mudança, então a conferência visual em 1440×900 e 390×844 fica para antes de publicar.
