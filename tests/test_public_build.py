@@ -39,6 +39,21 @@ def test_globo_antigo_redireciona_levando_o_hash(site):
     assert 'location.replace("../" + location.hash)' in redir and 'href="../"' in redir
 
 
+def test_pro_saiu_e_redireciona_para_o_portfolio(site):
+    """D86: sem página do Pro, sem selo PRO e sem os estudos no site; /pro/ leva ao portfólio, que também é botão no atlas."""
+    out, _ = site
+    for velho in ("pro/index.html", "pro/privacidade/index.html"):
+        assert 'location.replace("https://lcgalera.github.io/")' in (out / velho).read_text(encoding="utf-8")
+    assert not list((out / "pro").glob("estudo-*"))
+    atlas = (out / "index.html").read_text(encoding="utf-8")
+    assert "selo-pro" not in atlas and 'href="pro/"' not in atlas
+    assert atlas.count('href="https://lcgalera.github.io/"') == 2                # botão no cabeçalho e link no rodapé
+    sitemap = (out / "sitemap.xml").read_text(encoding="utf-8")
+    assert "/pro/" not in sitemap
+    china = (out / "pais" / "china" / "index.html").read_text(encoding="utf-8")
+    assert 'class="botao-portfolio" href="https://lcgalera.github.io/"' in china and "selo-pro" not in china and "rotzx Pro" not in china
+
+
 def test_scripts_de_fora_com_integridade(site):
     out, _ = site
     html = (out / "index.html").read_text(encoding="utf-8")

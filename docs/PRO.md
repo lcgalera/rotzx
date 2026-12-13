@@ -1,5 +1,8 @@
 # rotzx Pro — plano do serviço
 
+> **Fora do site desde D86 (13/12/2026):** o dono tirou o Pro do rotzx. A página `/pro/` e o selo PRO saíram, e no lugar ficou um botão para o
+> portfólio dele. Os estudos-amostra (café e fertilizantes) e o motor em `rotzx/pro/` seguem no repositório. Este plano fica como registro.
+
 ## Contexto
 - **O que existe:** o rotzx é um atlas gratuito do comércio exterior brasileiro (v1.0.0, D74), publicado e divulgado no LinkedIn.
 - **O que o dono quer:** uma camada paga, o **rotzx Pro**, para empresas e produtores.
